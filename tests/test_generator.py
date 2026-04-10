@@ -1,11 +1,11 @@
-"""Tests for modeldiff.generator module."""
+"""Tests for modeldiffx.generator module."""
 
 from __future__ import annotations
 
 import json
 
-from modeldiff._types import Prompt, Response, Snapshot
-from modeldiff.generator import (
+from modeldiffx._types import Prompt, Response, Snapshot
+from modeldiffx.generator import (
     TestCase,
     TestSuite,
     extract_key_phrases,

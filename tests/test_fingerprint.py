@@ -2,8 +2,8 @@
 
 import pytest
 
-from modeldiff._types import Prompt, Response, Snapshot
-from modeldiff.fingerprint import compare_fingerprints, fingerprint
+from modeldiffx._types import Prompt, Response, Snapshot
+from modeldiffx.fingerprint import compare_fingerprints, fingerprint
 
 
 def _make_snap(model, outputs, latencies=None):

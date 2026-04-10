@@ -1,10 +1,10 @@
-"""Tests for modeldiff.parquet module."""
+"""Tests for modeldiffx.parquet module."""
 
 import json
 
 import pytest
 
-from modeldiff.parquet import (
+from modeldiffx.parquet import (
     Column,
     ParquetTable,
     format_table,

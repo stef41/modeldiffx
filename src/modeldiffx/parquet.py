@@ -151,10 +151,10 @@ class ParquetTable:
 
 
 def snapshot_to_table(snapshot: Any) -> ParquetTable:
-    """Convert a modeldiff Snapshot (or its dict form) to a :class:`ParquetTable`.
+    """Convert a modeldiffx Snapshot (or its dict form) to a :class:`ParquetTable`.
 
     Accepts either a ``Snapshot`` object (with a ``to_dict`` method) or a plain
-    dictionary with the standard modeldiff schema.
+    dictionary with the standard modeldiffx schema.
     """
     if hasattr(snapshot, "to_dict"):
         data = snapshot.to_dict()

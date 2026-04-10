@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
-from modeldiff._types import Prompt, Response, Snapshot
+from modeldiffx._types import Prompt, Response, Snapshot
 
 
 def capture(

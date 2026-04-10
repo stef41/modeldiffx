@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "modeldiff"
+name = "modeldiffx"
 version = "0.3.0"
 description = "Behavioral regression testing for LLMs. Capture outputs, diff behavior, detect drift — pytest for model upgrades."
 readme = "README.md"
@@ -41,18 +41,18 @@ dependencies = []
 [project.optional-dependencies]
 metrics = ["rouge-score>=0.1.2"]
 cli = ["click>=8.0", "rich>=13.0"]
-all = ["modeldiff[metrics,cli]"]
+all = ["modeldiffx[metrics,cli]"]
 
 [project.entry-points."pytest11"]
-modeldiff = "modeldiff.plugin"
+modeldiffx = "modeldiffx.plugin"
 
 [project.urls]
-Homepage = "https://github.com/stef41/modeldiff"
-Repository = "https://github.com/stef41/modeldiff"
-Issues = "https://github.com/stef41/modeldiff/issues"
+Homepage = "https://github.com/stef41/modeldiffx"
+Repository = "https://github.com/stef41/modeldiffx"
+Issues = "https://github.com/stef41/modeldiffx/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/modeldiff"]
+packages = ["src/modeldiffx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

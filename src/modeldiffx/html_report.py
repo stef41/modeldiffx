@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
-from modeldiff._types import ChangeType, DiffReport
+from modeldiffx._types import ChangeType, DiffReport
 
 
 def _escape_html(text: str) -> str:
@@ -60,7 +60,7 @@ def format_html(diff_report: DiffReport) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>modeldiff report — {model_a} vs {model_b}</title>
+<title>modeldiffx report — {model_a} vs {model_b}</title>
 <style>
 body {{
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -93,7 +93,7 @@ tr.error {{ background: #fff8e1; }}
 </style>
 </head>
 <body>
-<h1>modeldiff report</h1>
+<h1>modeldiffx report</h1>
 <p><strong>{model_a}</strong> vs <strong>{model_b}</strong></p>
 <div class="summary">
   <div class="card"><div class="label">Total prompts</div><div class="value">{total}</div></div>

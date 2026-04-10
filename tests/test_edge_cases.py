@@ -1,11 +1,11 @@
-"""Edge-case and hardened tests for modeldiff modules."""
+"""Edge-case and hardened tests for modeldiffx modules."""
 
 import json
 import math
 
 import pytest
 
-from modeldiff._types import (
+from modeldiffx._types import (
     ChangeType,
     DiffEntry,
     DiffReport,
@@ -15,17 +15,17 @@ from modeldiff._types import (
     Severity,
     Snapshot,
 )
-from modeldiff.capture import capture, capture_from_file
-from modeldiff.diff import _text_similarity, diff_snapshots, diff_text
-from modeldiff.drift import (
+from modeldiffx.capture import capture, capture_from_file
+from modeldiffx.diff import _text_similarity, diff_snapshots, diff_text
+from modeldiffx.drift import (
     full_drift_report,
     latency_drift,
     length_drift,
     refusal_drift,
     vocabulary_drift,
 )
-from modeldiff.fingerprint import compare_fingerprints, fingerprint
-from modeldiff.report import (
+from modeldiffx.fingerprint import compare_fingerprints, fingerprint
+from modeldiffx.report import (
     format_markdown,
     format_report_rich,
     format_report_text,

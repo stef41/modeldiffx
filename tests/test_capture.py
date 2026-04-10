@@ -2,8 +2,8 @@
 
 import json
 
-from modeldiff._types import Prompt
-from modeldiff.capture import capture, capture_from_file
+from modeldiffx._types import Prompt
+from modeldiffx.capture import capture, capture_from_file
 
 
 class TestCapture:

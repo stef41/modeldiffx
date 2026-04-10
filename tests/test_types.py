@@ -2,7 +2,7 @@
 
 import pytest
 
-from modeldiff._types import (
+from modeldiffx._types import (
     ChangeType,
     DiffEntry,
     DiffReport,

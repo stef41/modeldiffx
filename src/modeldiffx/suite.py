@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import List
 
-from modeldiff._types import Prompt
+from modeldiffx._types import Prompt
 
 # ---- Reasoning ----
 

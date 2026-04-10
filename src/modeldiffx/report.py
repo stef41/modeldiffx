@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-from modeldiff._types import ChangeType, DiffReport, Severity
+from modeldiffx._types import ChangeType, DiffReport, Severity
 
 
 def report_to_dict(report: DiffReport) -> Dict[str, Any]:
@@ -109,7 +109,7 @@ def format_report_rich(report: DiffReport) -> str:
     header.append(status, style=f"bold {status_style}")
     header.append(f"  |  {report.change_rate:.0%} changed", style="dim")
 
-    console.print(Panel(header, title="[bold]modeldiff[/bold]", border_style="blue"))
+    console.print(Panel(header, title="[bold]modeldiffx[/bold]", border_style="blue"))
 
     # Changes table
     table = Table(title="Changes", show_lines=False)

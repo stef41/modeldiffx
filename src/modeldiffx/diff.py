@@ -5,7 +5,7 @@ from __future__ import annotations
 import difflib
 from typing import Dict, List
 
-from modeldiff._types import (
+from modeldiffx._types import (
     ChangeType,
     DiffEntry,
     DiffReport,

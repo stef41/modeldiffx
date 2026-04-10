@@ -1,17 +1,17 @@
-"""Tests for modeldiff.html_report."""
+"""Tests for modeldiffx.html_report."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from modeldiff._types import (
+from modeldiffx._types import (
     ChangeType,
     DiffEntry,
     DiffReport,
     Prompt,
     Severity,
 )
-from modeldiff.html_report import _escape_html, format_html, save_html
+from modeldiffx.html_report import _escape_html, format_html, save_html
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -206,8 +206,8 @@ class TestSaveHtml:
 
 class TestPublicAPI:
     def test_importable_from_package(self) -> None:
-        from modeldiff import format_html as fh
-        from modeldiff import save_html as sh
+        from modeldiffx import format_html as fh
+        from modeldiffx import save_html as sh
 
         assert callable(fh)
         assert callable(sh)

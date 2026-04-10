@@ -1,4 +1,4 @@
-"""CLI for modeldiff."""
+"""CLI for modeldiffx."""
 
 from __future__ import annotations
 
@@ -10,12 +10,12 @@ def _build_cli():  # type: ignore[no-untyped-def]
     try:
         import click
     except ImportError:
-        raise SystemExit("CLI dependencies required: pip install modeldiff[cli]")
+        raise SystemExit("CLI dependencies required: pip install modeldiffx[cli]")
 
     @click.group()
-    @click.version_option(package_name="modeldiff")
+    @click.version_option(package_name="modeldiffx")
     def cli() -> None:
-        """modeldiff — behavioral regression testing for LLMs."""
+        """modeldiffx — behavioral regression testing for LLMs."""
 
     @cli.command()
     @click.argument("snapshot_a", type=click.Path(exists=True))
@@ -24,9 +24,9 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.option("--markdown", "-m", is_flag=True, help="Output as Markdown.")
     def diff(snapshot_a: str, snapshot_b: str, json_out: Optional[str], markdown: bool) -> None:
         """Diff two snapshots and show behavioral changes."""
-        from modeldiff._types import Snapshot
-        from modeldiff.diff import diff_snapshots
-        from modeldiff.report import (
+        from modeldiffx._types import Snapshot
+        from modeldiffx.diff import diff_snapshots
+        from modeldiffx.report import (
             format_markdown,
             format_report_rich,
             format_report_text,
@@ -53,7 +53,7 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.argument("snapshot_path", type=click.Path(exists=True))
     def info(snapshot_path: str) -> None:
         """Show information about a snapshot."""
-        from modeldiff._types import Snapshot
+        from modeldiffx._types import Snapshot
 
         snap = Snapshot.load(snapshot_path)
         click.echo(f"Model:     {snap.model_name}")
@@ -76,8 +76,8 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @click.argument("snapshot_b", type=click.Path(exists=True))
     def drift(snapshot_a: str, snapshot_b: str) -> None:
         """Detect statistical drift between two snapshots."""
-        from modeldiff._types import Snapshot
-        from modeldiff.drift import full_drift_report
+        from modeldiffx._types import Snapshot
+        from modeldiffx.drift import full_drift_report
 
         snap_a = Snapshot.load(snapshot_a)
         snap_b = Snapshot.load(snapshot_b)
@@ -91,8 +91,8 @@ def _build_cli():  # type: ignore[no-untyped-def]
     @cli.command(name="suites")
     def list_suites() -> None:
         """List available built-in test suites."""
-        from modeldiff.suite import get_suite
-        from modeldiff.suite import list_suites as _list
+        from modeldiffx.suite import get_suite
+        from modeldiffx.suite import list_suites as _list
 
         for name in _list():
             prompts = get_suite(name)

@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from modeldiff._types import Prompt
-from modeldiff.plugin import SnapshotHelper
+from modeldiffx._types import Prompt
+from modeldiffx.plugin import SnapshotHelper
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -112,8 +112,8 @@ class TestSave:
 
 
 class TestFixture:
-    def test_modeldiff_snapshot_fixture(self, modeldiff_snapshot):
+    def test_modeldiffx_snapshot_fixture(self, modeldiffx_snapshot):
         """Verify the fixture is injected and functional."""
-        assert isinstance(modeldiff_snapshot, SnapshotHelper)
-        snap = modeldiff_snapshot.capture(["ping"], _echo)
+        assert isinstance(modeldiffx_snapshot, SnapshotHelper)
+        snap = modeldiffx_snapshot.capture(["ping"], _echo)
         assert snap.responses[0].output == "ping"

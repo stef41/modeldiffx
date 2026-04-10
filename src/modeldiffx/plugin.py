@@ -7,9 +7,9 @@ from typing import Callable, Optional, Sequence
 
 import pytest
 
-from modeldiff._types import ChangeType, DiffReport, Prompt, Snapshot
-from modeldiff.capture import capture
-from modeldiff.diff import diff_snapshots
+from modeldiffx._types import ChangeType, DiffReport, Prompt, Snapshot
+from modeldiffx.capture import capture
+from modeldiffx.diff import diff_snapshots
 
 
 class SnapshotHelper:
@@ -69,6 +69,6 @@ class SnapshotHelper:
 
 
 @pytest.fixture()
-def modeldiff_snapshot(tmp_path: Path) -> SnapshotHelper:
+def modeldiffx_snapshot(tmp_path: Path) -> SnapshotHelper:
     """Fixture providing a :class:`SnapshotHelper` for model regression tests."""
     return SnapshotHelper(tmp_path)

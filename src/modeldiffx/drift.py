@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from typing import Dict, List
 
-from modeldiff._types import Snapshot
+from modeldiffx._types import Snapshot
 
 
 def length_drift(

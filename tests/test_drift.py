@@ -1,7 +1,7 @@
 """Tests for drift module."""
 
-from modeldiff._types import Prompt, Response, Snapshot
-from modeldiff.drift import (
+from modeldiffx._types import Prompt, Response, Snapshot
+from modeldiffx.drift import (
     full_drift_report,
     latency_drift,
     length_drift,

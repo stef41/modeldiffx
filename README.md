@@ -1,20 +1,20 @@
-# modeldiff
+# modeldiffx
 
-[![CI](https://github.com/stef41/modeldiff/actions/workflows/ci.yml/badge.svg)](https://github.com/stef41/modeldiff/actions/workflows/ci.yml)
+[![CI](https://github.com/stef41/modeldiffx/actions/workflows/ci.yml/badge.svg)](https://github.com/stef41/modeldiffx/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 
 **Behavioral regression testing for LLMs.** Capture model outputs, diff behavior across versions, detect statistical drift, and fingerprint model personas — like `pytest` for model upgrades.
 
-When you upgrade `gpt-4-0613` → `gpt-4-1106-preview`, what *actually* changed? modeldiff answers that with structured diffs, statistical drift detection, and model fingerprinting — all with zero required dependencies.
+When you upgrade `gpt-4-0613` → `gpt-4-1106-preview`, what *actually* changed? modeldiffx answers that with structured diffs, statistical drift detection, and model fingerprinting — all with zero required dependencies.
 
 <p align="center">
-  <img src="assets/diff_report.svg" width="700" alt="modeldiff behavioral diff report" />
+  <img src="assets/diff_report.svg" width="700" alt="modeldiffx behavioral diff report" />
 </p>
 
-## Why modeldiff?
+## Why modeldiffx?
 
-| Problem | modeldiff Solution |
+| Problem | modeldiffx Solution |
 |---|---|
 | Model upgrades silently break production prompts | Structured behavioral diffs with severity classification |
 | "It feels different" — no way to quantify | Statistical drift detection (length, refusal, vocabulary, latency) |
@@ -25,10 +25,10 @@ When you upgrade `gpt-4-0613` → `gpt-4-1106-preview`, what *actually* changed?
 ## Installation
 
 ```bash
-pip install modeldiff           # zero dependencies
-pip install modeldiff[cli]      # + click, rich for terminal UI
-pip install modeldiff[metrics]  # + rouge-score
-pip install modeldiff[all]      # everything
+pip install modeldiffx           # zero dependencies
+pip install modeldiffx[cli]      # + click, rich for terminal UI
+pip install modeldiffx[metrics]  # + rouge-score
+pip install modeldiffx[all]      # everything
 ```
 
 ## Quick Start
@@ -36,7 +36,7 @@ pip install modeldiff[all]      # everything
 ### 1. Capture snapshots
 
 ```python
-from modeldiff import Prompt, capture
+from modeldiffx import Prompt, capture
 
 prompts = [
     Prompt(text="What is quantum entanglement?", category="knowledge"),
@@ -55,7 +55,7 @@ snapshot.save("snapshots/gpt4_0613.json")
 ### 2. Diff two snapshots
 
 ```python
-from modeldiff import diff_snapshots, Snapshot
+from modeldiffx import diff_snapshots, Snapshot
 
 snap_a = Snapshot.load("snapshots/gpt4_0613.json")
 snap_b = Snapshot.load("snapshots/gpt4_1106.json")
@@ -74,12 +74,12 @@ for entry in report.entries:
 ### 3. Detect drift
 
 <p align="center">
-  <img src="assets/drift_analysis.svg" width="700" alt="modeldiff drift analysis" />
+  <img src="assets/drift_analysis.svg" width="700" alt="modeldiffx drift analysis" />
 </p>
 
 ```python
-from modeldiff import Snapshot
-from modeldiff.drift import full_drift_report
+from modeldiffx import Snapshot
+from modeldiffx.drift import full_drift_report
 
 snap_a = Snapshot.load("snapshots/gpt4_0613.json")
 snap_b = Snapshot.load("snapshots/gpt4_1106.json")
@@ -97,8 +97,8 @@ if report["vocabulary"]["drift_significant"]:
 ### 4. Fingerprint a model
 
 ```python
-from modeldiff import Snapshot
-from modeldiff.fingerprint import fingerprint, compare_fingerprints
+from modeldiffx import Snapshot
+from modeldiffx.fingerprint import fingerprint, compare_fingerprints
 
 snap = Snapshot.load("snapshots/gpt4_0613.json")
 fp = fingerprint(snap)
@@ -112,8 +112,8 @@ print(f"Vocabulary richness: {fp.dimensions['vocabulary_richness']:.2f}")
 ### 5. Use built-in test suites
 
 ```python
-from modeldiff import capture
-from modeldiff.suite import get_standard_suite, get_suite
+from modeldiffx import capture
+from modeldiffx.suite import get_standard_suite, get_suite
 
 # All 25 prompts across 5 categories
 prompts = get_standard_suite()
@@ -129,22 +129,22 @@ snapshot = capture(prompts, call_model, model_name="gpt-4-turbo")
 
 ```bash
 # Compare two snapshot files
-modeldiff diff snapshots/v1.json snapshots/v2.json
+modeldiffx diff snapshots/v1.json snapshots/v2.json
 
 # Markdown output
-modeldiff diff snapshots/v1.json snapshots/v2.json --markdown
+modeldiffx diff snapshots/v1.json snapshots/v2.json --markdown
 
 # Save JSON report
-modeldiff diff snapshots/v1.json snapshots/v2.json -o report.json
+modeldiffx diff snapshots/v1.json snapshots/v2.json -o report.json
 
 # Snapshot info
-modeldiff info snapshots/v1.json
+modeldiffx info snapshots/v1.json
 
 # Drift analysis
-modeldiff drift snapshots/v1.json snapshots/v2.json
+modeldiffx drift snapshots/v1.json snapshots/v2.json
 
 # List built-in suites
-modeldiff suites
+modeldiffx suites
 ```
 
 ## API Reference
@@ -185,7 +185,7 @@ The regression score is a weighted severity metric (0.0 = no regressions, 1.0 = 
 ## Architecture
 
 ```
-modeldiff/
+modeldiffx/
 ├── _types.py        # Core types: Prompt, Response, Snapshot, DiffReport
 ├── capture.py       # Snapshot capture from model callables / files
 ├── diff.py          # Behavioral diffing with similarity scoring
@@ -202,16 +202,16 @@ Part of the **stef41 LLM toolkit** — open-source tools for every stage of the 
 
 | Project | What it does |
 |---------|-------------|
-| [tokonomics](https://github.com/stef41/tokonomics) | Token counting & cost management for LLM APIs |
-| [datacrux](https://github.com/stef41/datacrux) | Training data quality — dedup, PII, contamination |
+| [tokonomics](https://github.com/stef41/tokonomix) | Token counting & cost management for LLM APIs |
+| [datacrux](https://github.com/stef41/datacruxai) | Training data quality — dedup, PII, contamination |
 | [castwright](https://github.com/stef41/castwright) | Synthetic instruction data generation |
 | [datamix](https://github.com/stef41/datamix) | Dataset mixing & curriculum optimization |
 | [toksight](https://github.com/stef41/toksight) | Tokenizer analysis & comparison |
 | [trainpulse](https://github.com/stef41/trainpulse) | Training health monitoring |
-| [ckpt](https://github.com/stef41/ckpt) | Checkpoint inspection, diffing & merging |
-| [quantbench](https://github.com/stef41/quantbench) | Quantization quality analysis |
+| [ckpt](https://github.com/stef41/ckptkit) | Checkpoint inspection, diffing & merging |
+| [quantbench](https://github.com/stef41/quantbenchx) | Quantization quality analysis |
 | [infermark](https://github.com/stef41/infermark) | Inference benchmarking |
-| [vibesafe](https://github.com/stef41/vibesafe) | AI-generated code safety scanner |
+| [vibesafe](https://github.com/stef41/vibesafex) | AI-generated code safety scanner |
 | [injectionguard](https://github.com/stef41/injectionguard) | Prompt injection detection |
 
 ## License

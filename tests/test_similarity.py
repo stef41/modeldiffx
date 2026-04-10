@@ -3,7 +3,7 @@
 
 import pytest
 
-from modeldiff.similarity import (
+from modeldiffx.similarity import (
     OutputSimilarity,
     SimilarityMetric,
     SimilarityResult,

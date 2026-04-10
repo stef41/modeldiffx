@@ -1,4 +1,4 @@
-"""Output similarity scoring for modeldiff."""
+"""Output similarity scoring for modeldiffx."""
 
 from __future__ import annotations
 

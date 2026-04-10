@@ -1,4 +1,4 @@
-"""Core types for modeldiff."""
+"""Core types for modeldiffx."""
 
 from __future__ import annotations
 

@@ -2,14 +2,14 @@
 
 import json
 
-from modeldiff._types import (
+from modeldiffx._types import (
     ChangeType,
     DiffEntry,
     DiffReport,
     Prompt,
     Severity,
 )
-from modeldiff.report import (
+from modeldiffx.report import (
     format_markdown,
     format_report_rich,
     format_report_text,

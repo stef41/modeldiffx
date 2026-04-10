@@ -1,8 +1,8 @@
-"""modeldiff — behavioral regression testing for LLMs."""
+"""modeldiffx — behavioral regression testing for LLMs."""
 
 __version__ = "0.3.0"
 
-from modeldiff._types import (
+from modeldiffx._types import (
     ChangeType,
     DiffEntry,
     DiffReport,
@@ -13,9 +13,9 @@ from modeldiff._types import (
     Severity,
     Snapshot,
 )
-from modeldiff.capture import capture
-from modeldiff.diff import diff_snapshots
-from modeldiff.generator import (
+from modeldiffx.capture import capture
+from modeldiffx.diff import diff_snapshots
+from modeldiffx.generator import (
     CaseResult,
     SuiteResult,
     TestCase,
@@ -24,16 +24,16 @@ from modeldiff.generator import (
     generate_suite_from_snapshot,
     run_suite,
 )
-from modeldiff.html_report import format_html, save_html
-from modeldiff.parquet import (
+from modeldiffx.html_report import format_html, save_html
+from modeldiffx.parquet import (
     Column,
     ParquetTable,
     format_table,
     merge_tables,
     snapshot_to_table,
 )
-from modeldiff.plugin import SnapshotHelper
-from modeldiff.similarity import (
+from modeldiffx.plugin import SnapshotHelper
+from modeldiffx.similarity import (
     OutputSimilarity,
     SimilarityMetric,
     SimilarityResult,

@@ -2,7 +2,7 @@
 
 import pytest
 
-from modeldiff.suite import get_standard_suite, get_suite, list_suites
+from modeldiffx.suite import get_standard_suite, get_suite, list_suites
 
 
 class TestGetSuite:
