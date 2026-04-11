@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use modeldiffx in your research, please cite it as below."
+type: software
+title: "modeldiffx"
+abstract: "Behavioral regression testing for LLMs — diff outputs, detect drift, fingerprint personas."
+authors:
+  - family-names: "B"
+    given-names: "Zacharie"
+    alias: "stef41"
+version: "0.3.0"
+date-released: "2026-04-11"
+license: Apache-2.0
+url: "https://github.com/stef41/modeldiffx"
+repository-code: "https://github.com/stef41/modeldiffx"
+keywords:
+  - model-testing
+  - regression-testing
+  - llm
+  - python
