@@ -1,6 +1,6 @@
 """modeldiffx — behavioral regression testing for LLMs."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 from modeldiffx._types import (
     ChangeType,
@@ -33,6 +33,14 @@ from modeldiffx.parquet import (
     snapshot_to_table,
 )
 from modeldiffx.plugin import SnapshotHelper
+from modeldiffx.merging import (
+    CKAResult,
+    SLERPResult,
+    TIESResult,
+    compute_cka,
+    slerp,
+    ties_merge,
+)
 from modeldiffx.similarity import (
     OutputSimilarity,
     SimilarityMetric,
@@ -77,4 +85,10 @@ __all__ = [
     "format_table",
     "merge_tables",
     "snapshot_to_table",
+    "CKAResult",
+    "SLERPResult",
+    "TIESResult",
+    "compute_cka",
+    "slerp",
+    "ties_merge",
 ]
